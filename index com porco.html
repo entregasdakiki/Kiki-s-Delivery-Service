@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce6">
+<title>Serviço de Entregas da Kiki</title>
+<style>
+:root{--pink:#e85b91;--pink2:#f7bfd1;--cream:#fff4dc;--ink:#432832;--muted:#80636c;--sage:#dce8d2;--line:#f0d4dd;--paper:#fffaf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:
+radial-gradient(ellipse at 8% 8%,#fff8df 0 4%,transparent 28%),
+radial-gradient(ellipse at 92% 18%,#f5c8d7 0 3%,transparent 25%),
+radial-gradient(ellipse at 12% 72%,#dce8d2 0 3%,transparent 24%),
+radial-gradient(ellipse at 88% 88%,#ffe6b7 0 4%,transparent 25%),
+linear-gradient(135deg,#fff8f1,#f9e5ec 48%,#f4e8d9)}
+body:before{content:"✦　♡　✧　　 🎀　　 ✧　♡　✦";position:fixed;inset:0;pointer-events:none;opacity:.15;font-size:clamp(18px,3vw,34px);letter-spacing:12px;line-height:2.8;overflow:hidden;z-index:-1}
+a{color:inherit}.wrap{width:min(1100px,92%);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}.brand{font-weight:900;letter-spacing:.02em}.cart-button,.pill,.primary,.secondary{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer}.cart-button,.primary{background:var(--pink);color:white;box-shadow:0 5px 0 #bd4774}.cart-button:active,.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #bd4774}
+.hero{padding:18px 0 34px;text-align:center}.logo-frame{width:min(760px,100%);margin:0 auto 18px;padding:clamp(8px,2vw,18px);border-radius:32px;background:linear-gradient(145deg,#fff8e9,#f6c8d8 55%,#dfead6);box-shadow:0 16px 45px #78445424;border:1px solid #fff}.logo{display:block;width:100%;height:auto;border-radius:22px}.hero h1{font-size:clamp(1.8rem,4vw,3rem);margin:14px 0 8px}.hero p{font-size:clamp(1rem,2vw,1.2rem);font-weight:700;margin:0 auto;max-width:720px}.subline{color:var(--muted);font-weight:500!important;margin-top:8px!important}
+.panel{background:#fffaf4eF;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px #693c4a12;margin:18px auto}.section-title{text-align:center;margin:0 0 8px;font-size:1.7rem}.hint{text-align:center;color:var(--muted);margin:0 0 20px}.navcats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 10px;font-weight:850;color:var(--ink);cursor:pointer}.cat.active{background:var(--pink);color:white;border-color:var(--pink)}.subcats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0}.pill{background:#f8e4eb;color:#71394f;border:1px solid #efc5d3}.pill.active{background:#714354;color:white}.stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.product{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}.product .emoji{font-size:2rem}.product .product-image{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff8fb;border-radius:14px;border:1px solid var(--line);padding:8px}.product h3{margin:0}.product p{margin:0;color:var(--muted);font-size:.92rem}.price{font-weight:900;font-size:1.1rem;margin-top:auto}.product button{background:#714354;color:white;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer}.empty{grid-column:1/-1;text-align:center;padding:26px;border:1px dashed #d9aab9;border-radius:16px;color:var(--muted);background:#fff8f5}.empty strong{display:block;color:var(--ink);margin-bottom:6px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.info-card h3{margin:0 0 8px}.info-card p,.info-card li{color:var(--muted);line-height:1.55}.secondary{background:#f8e4eb;color:#71394f;border:1px solid #efc5d3}.seller{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.seller p{color:var(--muted);margin:6px 0 0}.footer{text-align:center;color:var(--muted);padding:28px 0 40px;font-size:.9rem}
+.overlay{position:fixed;inset:0;background:#27131dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.overlay.show{display:flex}.modal{background:var(--paper);width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:24px;padding:22px;box-shadow:0 25px 70px #16091070}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal h2{margin:0}.close{border:0;background:#f5dce5;border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer}.order-lines{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;white-space:pre-wrap;line-height:1.5}.modal-actions{display:grid;gap:10px}.modal-actions button{width:100%}.total{font-size:1.2rem;font-weight:900;text-align:right}.small{font-size:.88rem;color:var(--muted);line-height:1.5}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 10px}.commission-box{max-width:620px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.size-choice{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;cursor:pointer;font-weight:800}.size-choice.selected{background:#714354;color:#fff}
+@media(max-width:700px){.navcats{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.brand{max-width:60%}.panel{padding:16px}.hero{padding-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">🎀 Serviço de Entregas da Kiki</div>
+  <button class="cart-button" id="open-cart">🛒 Carrinho (<span id="cart-count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div class="logo-frame"><img class="logo" alt="Logo Serviço de Entregas da Kiki" src="logo-kiki.png"/></div>
+  <h1>Serviço de Entregas da Kiki</h1>
+  <p>Sua lojinha de Adopt - Me, Murder Mystery e Flee the Facility</p>
+  <p class="subline">Escolha uma categoria abaixo para conhecer o estoque disponível ♡</p>
+</section>
+
+<section class="panel" id="estoque">
+  <h2 class="section-title">♡ Nosso estoque</h2>
+  <p class="hint">Selecione uma categoria para visualizar somente os produtos correspondentes.</p>
+  <div class="navcats" id="categories">
+    <button class="cat active" data-category="mm2">🔪 Murder Mystery</button>
+    <button class="cat" data-category="pets">🐾 Adoptme Pets</button>
+    <button class="cat" data-category="houses">🏡 Adoptme Casas</button>
+    <button class="cat" data-category="ftf">🧸 Flee the Facility</button>
+  </div>
+  <div id="house-subcats" class="subcats" hidden>
+    <button class="pill active" data-house="ready">Casas prontas</button>
+    <button class="pill" data-house="commission">Comissões</button>
+  </div>
+  <div id="stock" class="stock-grid" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="informacoes">
+  <h2 class="section-title">♡ Informações sobre a loja</h2>
+  <div class="info-grid">
+    <article class="info-card"><h3>🎀 Sobre a Kiki</h3><p>Este é o espaço oficial da lojinha para apresentar o estoque, receber pedidos e conversar com os clientes pelo TikTok.</p></article>
+    <article class="info-card"><h3>📦 Disponibilidade</h3><p>Consulte a disponibilidade e combine os detalhes do pedido por mensagem antes de concluir qualquer negociação.</p></article>
+  </div>
+</section>
+
+<section class="panel" id="como-comprar">
+  <h2 class="section-title">♡ Como comprar</h2>
+  <div class="info-grid">
+    <article class="info-card"><h3>1. Escolha</h3><p>Abra uma categoria, escolha os produtos disponíveis e adicione-os ao carrinho.</p></article>
+    <article class="info-card"><h3>2. Confira</h3><p>Revise os itens, quantidades e total no carrinho.</p></article>
+    <article class="info-card"><h3>3. Confirme pelo TikTok</h3><p>Toque em “Confirme sua conta pelo TikTok!”, copie a mensagem pronta e cole na conversa com a loja.</p></article>
+    <article class="info-card"><h3>4. Combine</h3><p>Aguarde a resposta da loja para confirmar disponibilidade e combinar os detalhes.</p></article>
+  </div>
+</section>
+
+<section class="panel seller">
+  <div><h2 class="section-title" style="text-align:left">♡ Quer vender seus produtos para a Kiki?</h2><p>Envie uma mensagem para apresentar seus produtos e conversar sobre uma possível parceria.</p></div>
+  <button class="primary" id="seller-button">Quero vender para a loja</button>
+</section>
+
+<footer class="footer">Feito com carinho 🎀 • Atendimento: <a href="https://www.tiktok.com/@alojinhadakiki" target="_blank" rel="noopener">@alojinhadakiki</a></footer>
+</div>
+
+<div class="overlay" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="modal">
+    <div class="modal-head"><h2 id="cart-title">🛒 Seu carrinho</h2><button class="close" data-close="cart-modal" aria-label="Fechar">×</button></div>
+    <div id="cart-content"></div>
+    <p class="small">Ao continuar, o resumo será copiado. Depois, cole-o na conversa com @alojinhadakiki no TikTok.</p>
+    <div class="modal-actions"><button class="primary" id="checkout">Confirme sua conta pelo TikTok!</button><button class="secondary" data-close="cart-modal">Continuar escolhendo</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="message-modal" role="dialog" aria-modal="true" aria-labelledby="message-title">
+  <div class="modal">
+    <div class="modal-head"><h2 id="message-title">🎀 Sua mensagem está pronta!</h2><button class="close" data-close="message-modal" aria-label="Fechar">×</button></div>
+    <p id="message-instruction">Copie o texto abaixo e cole na conversa com @alojinhadakiki no TikTok.</p>
+    <div class="order-lines" id="message-preview"></div>
+    <div class="modal-actions"><button class="primary" id="copy-message">Copiar mensagem</button><button class="secondary" id="open-tiktok">Abrir TikTok @alojinhadakiki</button></div>
+    <p class="small">O TikTok pode exigir que vocês se sigam ou que as mensagens diretas estejam liberadas. O site não envia a mensagem sozinho.</p>
+  </div>
+</div>
+<script src="produtos.js"></script>
+<script>
+// =====================
+// O estoque é carregado do arquivo produtos.js para facilitar suas edições.
+// =====================
+const PRODUCTS = window.PRODUCTS || [];
+const TIKTOK_URL = "https://www.tiktok.com/@alojinhadakiki";
+const money = value => value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let selectedCategory = "mm2", selectedHouse = "ready", selectedSize = "Média";
+let cart = {};
+
+const stock = document.getElementById("stock");
+const cartCount = document.getElementById("cart-count");
+function renderStock(){
+  document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.category===selectedCategory));
+  const houseTabs=document.getElementById("house-subcats");
+  houseTabs.hidden=selectedCategory!=="houses";
+  if(selectedCategory==="houses"){
+    document.querySelectorAll("[data-house]").forEach(b=>b.classList.toggle("active",b.dataset.house===selectedHouse));
+    if(selectedHouse==="commission"){renderCommission();return;}
+    renderProducts("readyHouses");return;
+  }
+  const key={mm2:"mm2",pets:"pets",ftf:"ftf"}[selectedCategory];
+  renderProducts(key);
+}
+function renderProducts(key){
+  const items=PRODUCTS.filter(p=>p.category===key);
+  if(!items.length){
+    stock.innerHTML=`<div class="empty"><strong>♡ Estoque em atualização ♡</strong>Os produtos desta categoria ainda serão cadastrados.<br>Você poderá adicionar nomes e preços editando a lista PRODUCTS no código do site.</div>`;
+    return;
+  }
+  stock.innerHTML=items.map(p=>`<article class="product">${p.image?`<img class="product-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">`:`<div class="emoji">${p.emoji||"🎁"}</div>`}<h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||"")}</p><div class="price">${money(Number(p.price)||0)}</div><button data-add="${p.id}">Adicionar ao carrinho</button></article>`).join("");
+  stock.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(Number(b.dataset.add))));
+}
+function renderCommission(){
+  stock.innerHTML=`<div class="commission-box"><h3>🏡 Encomende uma casa personalizada</h3><p>Escolha um tamanho aproximado para iniciar a conversa com o construtor.</p><div class="sizes">${["Pequena","Média","Grande"].map(s=>`<button class="size-choice ${selectedSize===s?"selected":""}" data-size="${s}">${s}</button>`).join("")}</div><button class="primary" id="commission-button">Conversar com o construtor pelo TikTok</button><p class="small">O tamanho é apenas um ponto de partida. Os detalhes e o orçamento serão combinados na conversa.</p></div>`;
+  stock.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{selectedSize=b.dataset.size;renderCommission()}));
+  document.getElementById("commission-button").addEventListener("click",()=>showMessage(`Olá! Tenho interesse em encomendar uma casa no Adopt Me.\\nTamanho desejado: ${selectedSize}.\\nGostaria de conversar sobre os detalhes e o orçamento.`));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();const p=PRODUCTS.find(x=>x.id===id);if(p)alert(`${p.name} foi adicionado ao carrinho!`);}
+function updateCart(){cartCount.textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
+function cartText(){
+  const items=Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id===Number(id)),q})).filter(x=>x.p);
+  const lines=items.map(({p,q})=>`• ${p.name} — ${q} x ${money(Number(p.price)||0)} = ${money((Number(p.price)||0)*q)}`);
+  const total=items.reduce((s,{p,q})=>s+(Number(p.price)||0)*q,0);
+  return `Olá! Gostaria de confirmar este pedido na Serviço de Entregas da Kiki:\\n\\n${lines.join("\\n")}\\n\\nTotal: ${money(total)}\\n\\nPodem confirmar a disponibilidade, por favor?`;
+}
+function openModal(id){document.getElementById(id).classList.add("show");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function showMessage(msg){document.getElementById("message-preview").textContent=msg;openModal("message-modal");}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show")}));
+document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;selectedCategory=b.dataset.category;renderStock()});
+document.getElementById("house-subcats").addEventListener("click",e=>{const b=e.target.closest("[data-house]");if(!b)return;selectedHouse=b.dataset.house;renderStock()});
+document.getElementById("open-cart").addEventListener("click",()=>{
+  const items=Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id===Number(id)),q})).filter(x=>x.p);
+  const content=document.getElementById("cart-content");
+  if(!items.length){content.innerHTML='<div class="empty">Seu carrinho está vazio. Escolha algum produto no estoque!</div>';document.getElementById("checkout").disabled=true;document.getElementById("checkout").style.opacity=".5";}
+  else{
+    document.getElementById("checkout").disabled=false;document.getElementById("checkout").style.opacity="1";
+    const total=items.reduce((s,{p,q})=>s+(Number(p.price)||0)*q,0);
+    content.innerHTML=items.map(({p,q})=>`<div class="product" style="margin:8px 0"><strong>${escapeHtml(p.name)}</strong><div class="qty"><button class="secondary" data-minus="${p.id}">−</button><span>${q}</span><button class="secondary" data-plus="${p.id}">+</button><button class="secondary" data-remove="${p.id}">Remover</button></div><span>${money((Number(p.price)||0)*q)}</span></div>`).join("")+`<div class="total">Total: ${money(total)}</div>`;
+    content.querySelectorAll("[data-minus]").forEach(b=>b.addEventListener("click",()=>{let id=Number(b.dataset.minus);cart[id]--;if(cart[id]<=0)delete cart[id];updateCart();document.getElementById("open-cart").click()}));
+    content.querySelectorAll("[data-plus]").forEach(b=>b.addEventListener("click",()=>{cart[Number(b.dataset.plus)]++;updateCart();document.getElementById("open-cart").click()}));
+    content.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{delete cart[Number(b.dataset.remove)];updateCart();document.getElementById("open-cart").click()}));
+  }
+  openModal("cart-modal");
+});
+document.getElementById("checkout").addEventListener("click",()=>{if(!Object.keys(cart).length)return;const msg=cartText();closeModal("cart-modal");showMessage(msg)});
+document.getElementById("copy-message").addEventListener("click",async()=>{
+  const text=document.getElementById("message-preview").textContent;
+  try{await navigator.clipboard.writeText(text);document.getElementById("copy-message").textContent="Mensagem copiada! ✓";}
+  catch(e){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();document.getElementById("copy-message").textContent="Tente copiar a mensagem exibida ✓";}
+});
+document.getElementById("open-tiktok").addEventListener("click",()=>window.open(TIKTOK_URL,"_blank","noopener,noreferrer"));
+document.getElementById("seller-button").addEventListener("click",()=>showMessage("Olá! Tenho interesse em vender produtos para a Serviço de Entregas da Kiki.\\n\\nMeu produto é: [descreva o produto]\\nJogo: [nome do jogo]\\nQuantidade/disponibilidade: [informe aqui]\\n\\nGostaria de saber como funciona para oferecer meus produtos à loja."));
+renderStock();updateCart();
+</script>
+</body>
+</html>
