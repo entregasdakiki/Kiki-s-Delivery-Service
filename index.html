@@ -144,7 +144,7 @@ async function loadProducts(){
   refreshing=true;
   try{
     const {data,error}=await supabaseClient.from("products")
-      .select("id,category,name,description,price,image,stock_quantity,active")
+     .select("id,category,name,description,price,image:image_url,stock_quantity,active")
       .eq("active",true).order("id");
     if(error)throw error;
     PRODUCTS=(data||[]).map(p=>({...p,id:Number(p.id)}));
